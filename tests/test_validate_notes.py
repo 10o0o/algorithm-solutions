@@ -116,6 +116,13 @@ class ValidateNotesTests(unittest.TestCase):
         errors = self.errors("atcoder/abc001/a.md", self.problem(solution="a.py"))
         self.assertEqual([], errors)
 
+    def test_baekjoon_notes_use_platform_note_rules(self) -> None:
+        self.write("baekjoon/1000.py", "pass\n")
+        note = self.problem(solution="1000.py", url="https://acmicpc.net/problem/1000")
+        self.assertEqual([], self.errors("baekjoon/1000.md", note))
+        errors = self.errors("baekjoon/1000.md", note.replace("1000.py", "missing.py"))
+        self.assertTrue(any("solution file does not exist" in error for error in errors))
+
     def test_cses_notes_are_discovered_and_require_a_real_solution(self) -> None:
         self.write("cses/Range_Update_Queries.py", "# learner solution\n")
         note = self.write(

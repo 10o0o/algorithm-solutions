@@ -21,8 +21,8 @@ code .
 
 VS Code에서 `Tasks: Run Task` → **Companion: Start problem router**를 한 번 실행합니다.
 터미널에 `Companion router ready`가 보이면 브라우저의 Competitive Companion `+`로
-문제를 가져옵니다. 원문 URL에 따라 `atcoder/`, `codeforces/`, `cses/`로 자동 분류합니다.
-CPH는 생성된 파일의 `Ctrl+Alt+B` 테스트를 담당합니다.
+문제를 가져옵니다. 원문 URL에 따라 `atcoder/`, `baekjoon/`, `codeforces/`, `cses/`로 자동 분류합니다.
+백준은 [브라우저의 첫 연결 설정](docs/USAGE.md#백준)을 참고합니다. CPH는 생성된 파일의 `Ctrl+Alt+B` 테스트를 담당합니다.
 
 - 플랫폼별 워크스페이스를 바꿀 필요가 없습니다. 기존 플랫폼 워크스페이스 창은 닫아 둡니다.
 - 루트의 CPH 수신 서버는 꺼져 있으며, 27121 포트는 라우터 하나만 사용합니다.
@@ -44,7 +44,7 @@ CPH는 생성된 파일의 `Ctrl+Alt+B` 테스트를 담당합니다.
 새 주제는 필요한 설명과 목표를 확인한 뒤 직접 설계·구현·실행합니다.
 문제를 섞어 유형을 고르는 연습에서는 시도 전에 주제와 태그를 가립니다.
 
-- `atcoder/`, `codeforces/`, `cses/`, `leetcode/`: 플랫폼별 풀이 코드. 필요한 문제만 같은 이름의 `.md`로 복기합니다.
+- `atcoder/`, `baekjoon/`, `codeforces/`, `cses/`, `leetcode/`: 플랫폼별 풀이 코드. 필요한 문제만 같은 이름의 `.md`로 복기합니다.
 - `knowledge/`: 여러 문제에 다시 적용할 개념과 관련 풀이 링크.
 - `contests/`: 대회 시간 배분, 미해결 이유, 다음 행동.
 - `STATE.md`: 현재 목표·근거 코드·남은 질문·다음 한 행동을 담는 재개 지점. `계속` 또는 `오늘 학습 시작`으로 학습을 재개합니다.

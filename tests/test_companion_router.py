@@ -32,7 +32,7 @@ class RouterTests(unittest.TestCase):
                 "memoryLimit": 512, "timeLimit": 1000,
                 "tests": [{"input": "1\n", "output": "2\n"}]}
 
-    def test_routes_three_platforms_and_codeforces_aliases(self):
+    def test_routes_platforms_and_url_aliases(self):
         for url, name, platform, filename in [
             ("https://atcoder.jp/contests/abc470/tasks/abc470_a", "A. Test", "atcoder", "abc470a.py"),
             ("https://codeforces.com/contest/4/problem/A", "A. Watermelon", "codeforces", "4A.py"),
@@ -45,11 +45,21 @@ class RouterTests(unittest.TestCase):
         self.assertEqual(router.route("https://codeforces.com/contest/4/problem/A", "A")[2],
                          router.route("https://codeforces.com/problemset/problem/4/A", "A")[2])
 
+    def test_baekjoon_uses_problem_number_for_filename_and_identity(self):
+        for url in ("https://acmicpc.net/problem/1000", "https://www.acmicpc.net/problem/1000/?lang=ko"):
+            with self.subTest(url=url):
+                self.assertEqual(
+                    router.route(url, "한글 제목"),
+                    ("baekjoon", "1000.py", "https://acmicpc.net/problem/1000"),
+                )
+
     def test_untrusted_urls_and_invalid_schemas_do_not_write(self):
         bad_urls = ["http://cses.fi/problemset/task/1651", "https://cses.fi.evil.test/problemset/task/1651",
                     "https://evilcses.fi/problemset/task/1651", "https://user@cses.fi/problemset/task/1651",
                     "https://cses.fi:444/problemset/task/1651", "https://cses.fi/problemset/task/../a",
-                    "https://atcoder.jp/contests/abc/tasks/../../x", "https://codeforces.com/profile/user"]
+                    "https://atcoder.jp/contests/abc/tasks/../../x", "https://codeforces.com/profile/user",
+                    "https://acmicpc.net.evil.test/problem/1000", "https://acmicpc.net/submit/1000",
+                    "https://acmicpc.net/problem/１０００"]
         for url in bad_urls:
             with self.subTest(url=url), self.assertRaises(router.ImportError):
                 router.validate_payload(self.payload(url))
@@ -299,6 +309,22 @@ class RouterTests(unittest.TestCase):
             ]:
                 self.assertEqual(post(headers, json.dumps(self.payload(url, name)).encode()), 200)
                 self.assertTrue((self.root / expected).is_file())
+            boj_payload = {
+                **self.payload("https://acmicpc.net/problem/1000", "한글 제목"),
+                "group": "Baekjoon Online Judge",
+                "tests": [{"input": "1 2\n", "output": "3\n"}],
+            }
+            self.assertEqual(post(headers, json.dumps(boj_payload).encode()), 200)
+            target = self.root / "baekjoon/1000.py"
+            self.assertIn("# 한글 제목", target.read_text())
+            metadata = router.metadata_path(target)
+            self.assertEqual(json.loads(metadata.read_text())["tests"], [
+                {"input": "1 2\n", "output": "3\n", "id": 1},
+            ])
+            before = (target.read_bytes(), metadata.read_bytes())
+            alternate = {**boj_payload, "url": "https://www.acmicpc.net/problem/1000", "tests": []}
+            self.assertEqual(post(headers, json.dumps(alternate).encode()), 200)
+            self.assertEqual((target.read_bytes(), metadata.read_bytes()), before)
             with self.assertRaises(OSError):
                 HTTPServer(("127.0.0.1", server.server_port), router.handler_for(self.root))
         finally:

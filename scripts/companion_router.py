@@ -21,7 +21,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BODY = 2 * 1024 * 1024
 REQUEST_TIMEOUT = 5
-PLATFORMS = ("atcoder", "codeforces", "cses")
+PLATFORMS = ("atcoder", "baekjoon", "codeforces", "cses")
 
 
 class ImportError(ValueError):
@@ -43,6 +43,11 @@ def route(url: str, name: str) -> tuple[str, str, str]:
             task = match[2]
             stem = task.replace("_", "")
             return "atcoder", stem + ".py", f"https://atcoder.jp{path}"
+    elif host == "acmicpc.net":
+        match = re.fullmatch(r"/problem/([1-9][0-9]*)", path)
+        if match:
+            number = match[1]
+            return "baekjoon", number + ".py", f"https://acmicpc.net/problem/{number}"
     elif host == "codeforces.com":
         match = re.fullmatch(r"/(contest|gym)/(\d+)/problem/([A-Za-z0-9]+)", path)
         if match:
@@ -60,7 +65,7 @@ def route(url: str, name: str) -> tuple[str, str, str]:
             if not stem or len(stem) > 160:
                 raise ImportError("CSES problem name must produce a filename of 1–160 ASCII characters")
             return "cses", stem + ".py", f"https://cses.fi/problemset/task/{match[1]}/"
-    raise ImportError("Unsupported problem URL; only AtCoder, Codeforces and CSES problem pages are accepted")
+    raise ImportError("Unsupported problem URL; only AtCoder, Baekjoon, Codeforces and CSES problem pages are accepted")
 
 
 def validate_payload(value: object) -> dict:

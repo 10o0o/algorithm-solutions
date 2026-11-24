@@ -24,7 +24,8 @@ VS Code가 현재 체크아웃 경로로 바꾸며, 수신기는 자기 위치�
 3. `Tasks: Run Task` → `Companion: Start problem router`를 실행합니다.
    터미널의 `Companion router ready on 127.0.0.1:27121`과 현재 레포 경로를 확인합니다.
 4. 종료된 문제의 원문 페이지에서 Companion의 `+`를 누릅니다.
-   URL을 보고 AtCoder→`atcoder/`, Codeforces→`codeforces/`, CSES→`cses/`에 저장합니다.
+   URL을 보고 AtCoder는 `atcoder/`, 백준은 `baekjoon/`, Codeforces는 `codeforces/`, CSES는 `cses/`에 저장합니다.
+   백준은 처음 한 번 [브라우저 설정](#백준)을 확인합니다.
 5. 생성 파일이 루트 창에서 열리면 `Ctrl+Alt+B`로 CPH 테스트를 실행합니다.
    `code` CLI를 찾지 못하면 라우터 터미널에 나온 파일을 탐색기에서 직접 엽니다.
 
@@ -98,6 +99,21 @@ uv run --frozen python scripts/companion_router.py --recover atcoder/Range_Updat
 저지 통과의 보장으로 사용하지 않습니다. RE는 오류 출력, TLE는 루프와 복잡도부터 확인합니다.
 디버그 출력은 `sys.stderr`로 보내 제출 출력과 구분합니다.
 Interactive 문제는 이 표준 입력·샘플 실행 흐름의 검증 대상이 아닙니다.
+
+### 백준
+
+Competitive Companion 2.65.0의 기본 백준 규칙은 `www.acmicpc.net`을 인식합니다.
+현재 백준 문제 페이지는 `acmicpc.net`으로 연결되므로, 처음 한 번 확장의 **Options → Custom rules**에서
+아래 정규식을 넣고 **BaekjoonOnlineJudgeProblemParser**를 선택합니다.
+
+```text
+^https://(?:www\.)?acmicpc\.net(?::443)?/problem/[1-9][0-9]*/?(?:[?#].*)?$
+```
+
+[1000번 문제](https://acmicpc.net/problem/1000)에서 Companion의 `+`를 누르면
+`baekjoon/1000.py`와 CPH 예제가 생깁니다. 생성된 파일에서 `Ctrl+Alt+B`로 예제를 실행합니다.
+규칙을 추가하기 전에도 확장 아이콘을 우클릭하고 **Parse with → Problem parser → BaekjoonOnlineJudgeProblemParser**를 선택해 현재 문제를 가져올 수 있습니다.
+제출은 백준 문제 페이지에서 직접 합니다.
 
 ### CSES
 
