@@ -1,0 +1,7 @@
+# Ralph runtime artifacts (ignored so merging ralph/* into main stays conflict-free)
+prd.json
+progress.txt
+eval-report.md
+.last-branch
+.last-prd.json
+archive/
