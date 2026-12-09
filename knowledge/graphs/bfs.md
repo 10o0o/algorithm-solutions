@@ -26,7 +26,7 @@ tags:
 
 간선 비용이 0과 1로 섞여 있으면 0-1 BFS를 사용하고, 임의의 비음수 비용이면 Dijkstra를 사용한다. 일반 BFS의 큐 레벨을 비용 최단 거리로 쓰는 것은 모든 간선 비용이 같을 때의 조건이다.
 
-저장된 [1302 구현](../../leetcode/medium/1302.deepest-leaves-sum.py)은 트리의 각 레벨을 순서대로 처리해 마지막 레벨의 합을 반환한다. 트리 입력에서는 자식 참조가 유일하고 사이클이 없으므로 visited가 없어도 된다. 이 코드 자체를 일반 그래프의 최단 경로 구현이라고 부르면 안 된다. 그래프 인접 목록, 거리 배열, visited 관리가 없고 목표도 가장 깊은 트리 레벨의 합으로 한정되어 있다.
+저장된 [1302 구현](../../archive/leetcode/medium/1302.deepest-leaves-sum.py)은 트리의 각 레벨을 순서대로 처리해 마지막 레벨의 합을 반환한다. 트리 입력에서는 자식 참조가 유일하고 사이클이 없으므로 visited가 없어도 된다. 이 코드 자체를 일반 그래프의 최단 경로 구현이라고 부르면 안 된다. 그래프 인접 목록, 거리 배열, visited 관리가 없고 목표도 가장 깊은 트리 레벨의 합으로 한정되어 있다.
 
 ## 적용 조건
 
@@ -103,8 +103,8 @@ if __name__ == "__main__":
 ## 관련 노트와 코드
 
 - [깊이 우선 탐색 (DFS)](dfs.md) — 재귀·스택으로 한 가지 가지를 깊게 처리하는 탐색.
-- [1302 문제 노트](../../leetcode/medium/1302.deepest-leaves-sum.md) · [풀이 코드](../../leetcode/medium/1302.deepest-leaves-sum.py)
-- [101 풀이 코드](../../leetcode/easy/101.symmetric-tree.py) — 트리 구조를 재귀 DFS로 비교하는 예.
+- [1302 문제 노트](../../archive/leetcode/medium/1302.deepest-leaves-sum.md) · [풀이 코드](../../archive/leetcode/medium/1302.deepest-leaves-sum.py)
+- [101 풀이 코드](../../archive/leetcode/easy/101.symmetric-tree.py) — 트리 구조를 재귀 DFS로 비교하는 예.
 
 ## 출처
 

@@ -90,11 +90,11 @@ if __name__ == "__main__":
     assert range_sum(prefix, 0, 0) == 0
 ```
 
-문자열 문제에서는 집계를 두 개 유지할 수도 있다. [1422. Maximum Score After Splitting a String](../../leetcode/easy/1422.maximum-score-after-splitting-a-string.md)의 저장된 구현은 `s.count("1")`로 오른쪽 `1` 개수를 한 번 세고, 왼쪽 `0` 개수와 오른쪽 `1` 개수를 매 위치에서 갱신한다. 이 방식은 prefix 배열 전체를 만드는 대신 현재 split에 필요한 두 집계만 보존하는 rolling aggregate다.
+문자열 문제에서는 집계를 두 개 유지할 수도 있다. [1422. Maximum Score After Splitting a String](../../archive/leetcode/easy/1422.maximum-score-after-splitting-a-string.md)의 저장된 구현은 `s.count("1")`로 오른쪽 `1` 개수를 한 번 세고, 왼쪽 `0` 개수와 오른쪽 `1` 개수를 매 위치에서 갱신한다. 이 방식은 prefix 배열 전체를 만드는 대신 현재 split에 필요한 두 집계만 보존하는 rolling aggregate다.
 
 ## 복잡도
 
-길이 `n` 배열의 prefix 배열을 만드는 데 시간 $O(n)$, 공간 $O(n)$이 든다. 이후 구간 합 질의는 하나당 $O(1)$이다. rolling 집계 상태 자체와 인덱스 기반 순회 변형은 추가 공간 $O(1)$로 줄일 수 있다. 다만 [1422 풀이 코드](../../leetcode/easy/1422.maximum-score-after-splitting-a-string.py)는 s[:-1] 문자열 슬라이스를 만들므로 현재 저장된 구현의 추가 공간이 $O(n)$이다. 누적 배열 자체를 반환하는 예제는 질의용 상태를 보존하므로 $O(n)$ 공간을 사용한다.
+길이 `n` 배열의 prefix 배열을 만드는 데 시간 $O(n)$, 공간 $O(n)$이 든다. 이후 구간 합 질의는 하나당 $O(1)$이다. rolling 집계 상태 자체와 인덱스 기반 순회 변형은 추가 공간 $O(1)$로 줄일 수 있다. 다만 [1422 풀이 코드](../../archive/leetcode/easy/1422.maximum-score-after-splitting-a-string.py)는 s[:-1] 문자열 슬라이스를 만들므로 현재 저장된 구현의 추가 공간이 $O(n)$이다. 누적 배열 자체를 반환하는 예제는 질의용 상태를 보존하므로 $O(n)$ 공간을 사용한다.
 
 ## 경계와 함정
 
@@ -108,7 +108,7 @@ if __name__ == "__main__":
 ## 관련 노트와 코드
 
 - [투 포인터 (Two Pointers)](two-pointers.md) — 누적 상태를 창의 양끝과 함께 갱신하는 경우의 선택 기준.
-- [1422 문제 노트](../../leetcode/easy/1422.maximum-score-after-splitting-a-string.md) · [풀이 코드](../../leetcode/easy/1422.maximum-score-after-splitting-a-string.py)
+- [1422 문제 노트](../../archive/leetcode/easy/1422.maximum-score-after-splitting-a-string.md) · [풀이 코드](../../archive/leetcode/easy/1422.maximum-score-after-splitting-a-string.py)
 
 ## 출처
 

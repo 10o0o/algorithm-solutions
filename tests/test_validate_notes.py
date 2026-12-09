@@ -94,14 +94,80 @@ class ValidateNotesTests(unittest.TestCase):
         self.assertTrue(any("top-level heading" in error for error in errors))
         self.assertTrue(any("개념 정리" in error for error in errors))
 
-    def test_platform_note_requires_https_url_and_existing_python_solution(self) -> None:
-        errors = self.errors("leetcode/easy/problem.md", self.problem(solution="missing.py", url="http://example.com/1"))
+    def test_platform_note_requires_https_url_and_existing_solution(self) -> None:
+        errors = self.errors("atcoder/abc001/problem.md", self.problem(solution="missing.py", url="http://example.com/1"))
         self.assertTrue(any("url" in error and "https" in error for error in errors))
         self.assertTrue(any("solution" in error and "does not exist" in error for error in errors))
 
-        self.write("leetcode/easy/solution.txt", "placeholder")
-        extension = self.errors("leetcode/easy/wrong-extension.md", self.problem(solution="solution.txt"))
-        self.assertTrue(any("solution" in error and ".py" in error for error in extension))
+        self.write("atcoder/abc001/solution.txt", "placeholder")
+        extension = self.errors("atcoder/abc001/wrong-extension.md", self.problem(solution="solution.txt"))
+        self.assertTrue(any("solution" in error and ".py" in error and ".cpp" in error for error in extension))
+
+    def test_platform_note_accepts_cpp_solution(self) -> None:
+        self.write("codeforces/1000a.cpp", "int main() { return 0; }\n")
+        errors = self.errors("codeforces/1000a.md", self.problem(solution="1000a.cpp"))
+        self.assertEqual([], errors)
+
+    def test_yosupo_notes_are_discovered_and_support_py_and_cpp(self) -> None:
+        self.write("yosupo/unionfind.cpp", "int main() { return 0; }\n")
+        cpp_note = self.write(
+            "yosupo/unionfind.md",
+            self.problem(
+                solution="unionfind.cpp",
+                url="https://judge.yosupo.jp/problem/unionfind",
+            ),
+        )
+        self.write("yosupo/aplusb.py", "print(0)\n")
+        py_note = self.write(
+            "yosupo/aplusb.md",
+            self.problem(
+                solution="aplusb.py",
+                url="https://judge.yosupo.jp/problem/aplusb",
+            ),
+        )
+        validator = load_validator()
+        paths, discovery_errors = validator.default_paths(self.root)
+        self.assertEqual([py_note, cpp_note], paths)
+        self.assertEqual([], discovery_errors)
+        self.assertEqual([], validator.validate_file(cpp_note, self.root))
+        self.assertEqual([], validator.validate_file(py_note, self.root))
+
+    def test_archive_directory_is_excluded_from_discovery_but_linkable(self) -> None:
+        self.write("archive/leetcode/easy/broken.md", "not frontmatter at all\n")
+        self.write("archive/leetcode/medium/307.py", "pass\n")
+        body = (
+            "# 아카이브 링크\n\n## 핵심 요약\n"
+            "[이전 풀이](../../archive/leetcode/medium/307.py)\n\n"
+            "## 개념 정리\n정리\n"
+        )
+        concept_note = self.write(
+            "knowledge/data-structures/archived-link.md",
+            self.concept(title="아카이브 링크", body=body),
+        )
+        validator = load_validator()
+        paths, discovery_errors = validator.default_paths(self.root)
+        self.assertEqual([concept_note], paths)
+        self.assertEqual([], discovery_errors)
+        self.assertEqual([], validator.validate_file(concept_note, self.root))
+
+    def test_lightweight_ten_line_postmortem_passes_and_enforces_h1_title_match(self) -> None:
+        self.write("atcoder/abc400e.py", "print(0)\n")
+        postmortem = (
+            "---\n"
+            "title: ABC400 E - Example\n"
+            "updated: 2026-12-09\n"
+            "tags: [dp]\n"
+            "url: https://atcoder.jp/contests/abc400/tasks/abc400_e\n"
+            "solution: abc400e.py\n"
+            "---\n\n"
+            "# ABC400 E - Example\n\n"
+            "- Failure: OBS | Key idea: prefix parity | Next: D+3\n"
+        )
+        self.assertEqual([], self.errors("atcoder/abc400e.md", postmortem))
+
+        mismatched = postmortem.replace("# ABC400 E - Example", "# Wrong Title")
+        errors = self.errors("atcoder/abc400e-bad.md", mismatched)
+        self.assertTrue(any("top-level heading" in error for error in errors))
 
     def test_malformed_https_url_is_an_actionable_error_not_a_traceback(self) -> None:
         self.write("codeforces/solution.py", "print(0)\n")
@@ -144,18 +210,18 @@ class ValidateNotesTests(unittest.TestCase):
             for error in validator.validate_file(note, self.root)
         ))
 
-    def test_problem_solution_must_be_a_real_platform_python_file(self) -> None:
+    def test_problem_solution_must_be_a_real_platform_solution_file(self) -> None:
         self.write("knowledge/helper.py", "print(0)\n")
         outside_platform = self.errors(
-            "leetcode/easy/outside-platform.md",
+            "atcoder/abc001/outside-platform.md",
             self.problem(solution="../../knowledge/helper.py"),
         )
         self.assertTrue(any("platform directory" in error for error in outside_platform))
 
-        self.write("leetcode/easy/real.py", "print(0)\n")
-        (self.root / "leetcode/easy/linked.py").symlink_to(self.root / "leetcode/easy/real.py")
+        self.write("atcoder/abc001/real.py", "print(0)\n")
+        (self.root / "atcoder/abc001/linked.py").symlink_to(self.root / "atcoder/abc001/real.py")
         symlink = self.errors(
-            "leetcode/easy/symlink.md", self.problem(solution="linked.py")
+            "atcoder/abc001/symlink.md", self.problem(solution="linked.py")
         )
         self.assertTrue(any("symlink" in error for error in symlink))
 
@@ -275,8 +341,8 @@ class ValidateNotesTests(unittest.TestCase):
     def test_default_mode_uses_script_repo_root_when_run_elsewhere(self) -> None:
         script = self.copy_validator()
         self.write(
-            "leetcode/problem.md",
-            "---\ntitle: Problem\nupdated: 2026-09-20\ntags: []\n---\n",
+            "atcoder/problem.md",
+            "---\ntitle: Problem\nupdated: 2026-09-20\ntags: []\n---\n\n# Problem\n",
         )
         with tempfile.TemporaryDirectory() as external_cwd:
             result = subprocess.run(

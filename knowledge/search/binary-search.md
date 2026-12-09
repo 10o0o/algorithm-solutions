@@ -22,7 +22,7 @@ tags:
 - 후보가 숫자처럼 순서가 있는 유한한 영역에 있다.
 - can(x)의 참·거짓이 영역에서 한 방향으로만 변한다.
 
-[2226 풀이 코드](../../leetcode/medium/2226.maximum-candies-allocated-to-k-children.py)는 각 아이에게 x개를 줄 수 있는지를 sum(candy // x) >= k로 판정한다. x가 커질수록 각 candy // x는 커지지 않으므로 이 합도 커지지 않는다. 따라서 가능한 x의 구간 끝을 이분 탐색할 수 있다.
+[2226 풀이 코드](../../archive/leetcode/medium/2226.maximum-candies-allocated-to-k-children.py)는 각 아이에게 x개를 줄 수 있는지를 sum(candy // x) >= k로 판정한다. x가 커질수록 각 candy // x는 커지지 않으므로 이 합도 커지지 않는다. 따라서 가능한 x의 구간 끝을 이분 탐색할 수 있다.
 
 $$
 \operatorname{can}(x) \iff \sum_i \left\lfloor \frac{c_i}{x} \right\rfloor \ge k, \quad x \ge 1
@@ -114,7 +114,7 @@ if __name__ == "__main__":
 
 - [누적 집계 (Prefix Aggregates)](../basics/prefix-aggregates.md) — 판정에 누적 합·개수를 사용하는 방법.
 - [투 포인터 (Two Pointers)](../basics/two-pointers.md) — 답 판정의 이분 대신 양끝 포인터의 단조 이동을 사용하는 방법.
-- [2226 문제 노트](../../leetcode/medium/2226.maximum-candies-allocated-to-k-children.md) · [풀이 코드](../../leetcode/medium/2226.maximum-candies-allocated-to-k-children.py)
+- [2226 문제 노트](../../archive/leetcode/medium/2226.maximum-candies-allocated-to-k-children.md) · [풀이 코드](../../archive/leetcode/medium/2226.maximum-candies-allocated-to-k-children.py)
 
 ## 출처
 

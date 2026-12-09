@@ -46,4 +46,4 @@ solution: "abc212d.py"
 
 - 2026-10-23 CPython 3.12.14: 현재 CPH 테스트 2개와 위 반례를 통과했다.
 - 별도 회차의 불변식 설명과 무힌트 재현은 미확인이다.
-- [Printing Machine](abc325d.md), [학습 진행 검토](../docs/LEARNING_REVIEW.md)
+- [Printing Machine](abc325d.md)

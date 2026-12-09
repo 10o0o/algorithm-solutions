@@ -37,7 +37,7 @@ tags:
 
 ## 불변식과 정확성
 
-현재 저장된 [1574 풀이 코드](../../leetcode/medium/1574.shortest-subarray-to-be-removed-to-make-array-sorted.py)는 일반적인 합 윈도우가 아니라 정렬된 prefix와 suffix를 이어 붙이는 투 포인터다. left가 가리키는 prefix [0, left]는 비내림차순이고, right에서 시작하는 suffix [right, n)는 비내림차순이라는 불변식을 먼저 만든다.
+현재 저장된 [1574 풀이 코드](../../archive/leetcode/medium/1574.shortest-subarray-to-be-removed-to-make-array-sorted.py)는 일반적인 합 윈도우가 아니라 정렬된 prefix와 suffix를 이어 붙이는 투 포인터다. left가 가리키는 prefix [0, left]는 비내림차순이고, right에서 시작하는 suffix [right, n)는 비내림차순이라는 불변식을 먼저 만든다.
 
 이후 i는 prefix 안에서, j는 suffix 안에서 움직인다.
 
@@ -98,8 +98,8 @@ $$
 
 - [누적 집계 (Prefix Aggregates)](prefix-aggregates.md) — 구간 상태를 앞에서부터 누적하는 방법.
 - [이분 탐색 (Binary Search)](../search/binary-search.md) — 포인터 이동의 단조성 대신 답 판정의 단조성을 이용하는 방법.
-- [1574 풀이 코드](../../leetcode/medium/1574.shortest-subarray-to-be-removed-to-make-array-sorted.py) — 정렬된 prefix·suffix를 연결하는 실제 투 포인터.
-- [1422 문제 노트](../../leetcode/easy/1422.maximum-score-after-splitting-a-string.md) — 두 count를 rolling하며 split을 한 번씩 검사하는 관련 선형 스캔.
+- [1574 풀이 코드](../../archive/leetcode/medium/1574.shortest-subarray-to-be-removed-to-make-array-sorted.py) — 정렬된 prefix·suffix를 연결하는 실제 투 포인터.
+- [1422 문제 노트](../../archive/leetcode/easy/1422.maximum-score-after-splitting-a-string.md) — 두 count를 rolling하며 split을 한 번씩 검사하는 관련 선형 스캔.
 
 ## 출처
 
