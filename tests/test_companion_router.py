@@ -4,9 +4,11 @@ import hashlib
 import http.client
 from http.server import HTTPServer
 import json
+import os
 from pathlib import Path
 import shutil
 import socket
+import subprocess
 import time
 import tempfile
 import threading
@@ -23,6 +25,7 @@ class RouterTests(unittest.TestCase):
         for name in (*router.PLATFORMS, "templates"):
             (self.root / name).mkdir(parents=True)
         shutil.copy2(Path(__file__).resolve().parents[1] / "templates/python.py", self.root / "templates/python.py")
+        shutil.copy2(Path(__file__).resolve().parents[1] / "templates/cpp20.cpp", self.root / "templates/cpp20.cpp")
 
     def tearDown(self):
         self.temp.cleanup()
@@ -331,6 +334,90 @@ class RouterTests(unittest.TestCase):
             server.shutdown()
             thread.join(timeout=5)
             server.server_close()
+
+    def test_yosupo_routing_for_py_and_cpp(self):
+        url = "https://judge.yosupo.jp/problem/point_add_range_sum"
+        self.assertEqual(
+            router.route(url, "Point Add Range Sum"),
+            ("yosupo", "point_add_range_sum.py", url),
+        )
+        self.assertEqual(
+            router.route(url + "/", "Point Add Range Sum", lang="cpp"),
+            ("yosupo", "point_add_range_sum.cpp", url),
+        )
+        for bad_url in (
+            "https://judge.yosupo.jp.evil.test/problem/aplusb",
+            "https://judge.yosupo.jp/problem/../aplusb",
+            "https://judge.yosupo.jp/submissions/1",
+            "https://judge.yosupo.jp/problem/-bad",
+        ):
+            with self.subTest(bad_url=bad_url), self.assertRaises(router.ImportError):
+                router.validate_payload(self.payload(bad_url))
+
+    def test_cpp_language_creates_compilable_cpp_and_preserves_conflicts(self):
+        url = "https://judge.yosupo.jp/problem/unionfind"
+        problem = router.validate_payload(self.payload(url=url, name="Unionfind"))
+        target, action = router.store(self.root, problem, lang="cpp")
+        self.assertEqual(action, "created")
+        self.assertEqual(target, self.root / "yosupo/unionfind.cpp")
+        content = target.read_text(encoding="utf-8")
+        self.assertFalse(content.startswith("# -*- coding:"))
+        self.assertIn("// Unionfind", content)
+        self.assertIn(f"// {url}", content)
+        self.assertNotIn("$CURSOR_PLACEHOLDER", content)
+        compile_check = subprocess.run(
+            ["g++", "-std=c++20", "-O2", "-Wall", "-Wextra", "-fsyntax-only", str(target)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(compile_check.returncode, 0, compile_check.stderr)
+
+        # Duplicate C++ import preserves existing code and metadata
+        target.write_text("// custom cpp\nint main() {}\n", encoding="utf-8")
+        meta = router.metadata_path(target)
+        before = (target.read_bytes(), meta.read_bytes())
+        self.assertEqual(router.store(self.root, problem, lang="cpp"), (target, "preserved"))
+        self.assertEqual((target.read_bytes(), meta.read_bytes()), before)
+
+        # Python solution for the same problem can coexist alongside C++
+        py_target, py_action = router.store(self.root, problem, lang="py")
+        self.assertEqual(py_action, "created")
+        self.assertEqual(py_target, self.root / "yosupo/unionfind.py")
+
+        # Existing unknown .cpp file is never overwritten
+        conflict = self.root / "atcoder/abc470a.cpp"
+        conflict.write_text("// unknown file\n", encoding="utf-8")
+        abc = router.validate_payload(
+            self.payload("https://atcoder.jp/contests/abc470/tasks/abc470_a", "A Test")
+        )
+        with self.assertRaises(router.ImportError):
+            router.store(self.root, abc, lang="cpp")
+        self.assertEqual(conflict.read_text(encoding="utf-8"), "// unknown file\n")
+
+    def test_existing_cpp_without_metadata_receives_samples_without_overwrite(self):
+        url = "https://atcoder.jp/contests/abc470/tasks/abc470_b"
+        source = self.root / "atcoder/abc470b.cpp"
+        original = f"// keep me\n// {url}\nint main() {{ return 0; }}\n".encode()
+        source.write_bytes(original)
+        problem = router.validate_payload(self.payload(url=url, name="B Test"))
+        target, action = router.store(self.root, problem, lang="cpp")
+        self.assertEqual((target, action), (source, "preserved"))
+        self.assertEqual(source.read_bytes(), original)
+        self.assertTrue(router.metadata_path(source).is_file())
+
+    def test_resolve_lang_cli_and_env_fallback(self):
+        with patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(router.resolve_lang(None), "py")
+            self.assertEqual(router.resolve_lang("cpp"), "cpp")
+        with patch.dict(os.environ, {"COMPANION_LANG": "cpp"}, clear=True):
+            self.assertEqual(router.resolve_lang(None), "cpp")
+            self.assertEqual(router.resolve_lang("py"), "py")
+        with (
+            patch.dict(os.environ, {"COMPANION_LANG": "rust"}, clear=True),
+            self.assertRaises(router.ImportError),
+        ):
+            router.resolve_lang(None)
 
 
 if __name__ == "__main__":
