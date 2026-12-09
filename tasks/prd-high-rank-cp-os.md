@@ -131,7 +131,7 @@
   - `lib/py/fenwick.py`: 1-indexed BIT (`add`, `sum`, `range_sum`, `lower_bound`)
 - [ ] `lib/cpp/README.md` 작성: `g++ -std=c++20` 플래그, 선택적 AtCoder Library(ACL) 로컬 배치 경로(`third_party/ac-library`) 안내 및 승격 기준 명시
 - [ ] `tests/test_lib_py.py` 작성: `fast_io`, `dsu`, `segtree`, `fenwick`에 대한 경계값 및 랜덤 브루트포스 대조 테스트
-- [ ] `uv run --frozen python -m unittest tests/test_lib_py.py tests/test_segtree.py -v` 통과
+- [ ] `uv run --frozen python -m unittest tests/test_lib_py.py -v` 통과
 - [ ] Typecheck passes
 
 ---
@@ -161,7 +161,7 @@
 - [ ] 루트 `Makefile` 작성 (`.PHONY` 타깃):
   - `run` (`FILE=... [IN=...] [SAN=0|1]`): `.py`는 `uv run --frozen python`, `.cpp`는 `g++ -std=c++20 -O2 -Wall -Wextra`(+`SAN=1` 시 `-fsanitize=address,undefined`) 컴파일 후 실행
   - `stress` (`SOL=... BRUTE=... GEN=... [CASES=200]`): `scripts/stress.py` 실행
-  - `route` (`[LANG=py|cpp]`): `scripts/companion_router.py --open --lang $(LANG)` 실행
+  - `route` (`[ROUTE_LANG=py|cpp]`): `scripts/companion_router.py --open --lang $(ROUTE_LANG)` 실행
   - `sync`: `scripts/sync_stats.py sync`
   - `pick` (`[PLATFORM=atcoder] [OFFSET=200] [COUNT=1]`): `scripts/sync_stats.py pick`
   - `due` / `stats`: `scripts/tracker.py due` / `stats`
