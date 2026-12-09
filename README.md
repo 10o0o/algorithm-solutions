@@ -18,7 +18,15 @@ uv sync --frozen
 uv run --frozen python -m unittest discover -s tests -v
 uv run --frozen python scripts/validate_notes.py
 
-# Full Check (available after Makefile setup)
+# Start Competitive Companion router (Python default, or C++20)
+make route
+make route ROUTE_LANG=cpp
+
+# Run a solution (auto-detects .py / .cpp; SAN=1 enables ASan+UBSan for C++)
+make run FILE=templates/python.py
+make run FILE=templates/cpp20.cpp SAN=1
+
+# Full Check
 make check
 ```
 

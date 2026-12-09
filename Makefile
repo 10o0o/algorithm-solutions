@@ -2,8 +2,12 @@ UV ?= uv run --frozen
 PY ?= $(UV) python
 CXX ?= g++
 CXXFLAGS ?= -std=c++20 -O2 -Wall -Wextra
-SANFLAGS := $(if $(filter 1,$(SAN)),-fsanitize=address,undefined -fno-omit-frame-pointer -g,)
-LANG ?= py
+ifeq ($(SAN),1)
+SANFLAGS := -fsanitize=address,undefined -fno-omit-frame-pointer -g
+else
+SANFLAGS :=
+endif
+ROUTE_LANG ?= py
 PLATFORM ?= atcoder
 OFFSET ?= 200
 BAND ?= 150
@@ -36,7 +40,7 @@ stress:
 		$(if $(OUT_DIR),--out-dir "$(OUT_DIR)")
 
 route:
-	$(PY) scripts/companion_router.py --lang "$(LANG)" --open
+	$(PY) scripts/companion_router.py --lang "$(ROUTE_LANG)" --open
 
 sync:
 	$(PY) scripts/sync_stats.py sync
