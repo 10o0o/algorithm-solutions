@@ -1,0 +1,43 @@
+handles:
+  atcoder: 10o0o
+  codeforces: 10o0o
+  baekjoon: 10o0o
+  leetcode: 10o0o
+
+preferences:
+  primary_lang: py
+  optional_langs:
+    - cpp
+  weekly_hours: 10-15
+  coaching_mode: balanced_sparring
+
+ratings:
+  atcoder:
+    rating: 1090
+    rank: Green
+    contest: abc482
+    updated: "2026-10-31"
+  codeforces:
+    rating: null
+    rank: Unrated
+    contest: null
+    updated: null
+
+last_synced: null
+phase: 1
+resolve_queue: []
+mistakes: []
+
+contests:
+  - id: abc482
+    platform: atcoder
+    date: "2026-10-31"
+    performance: 1254
+    rating_after: 1090
+    solved:
+      - A
+      - B
+      - C
+      - D
+    total_problems: 7
+    note: contests/abc482.md
