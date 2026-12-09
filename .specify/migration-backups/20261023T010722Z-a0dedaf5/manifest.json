@@ -1,0 +1,17 @@
+{
+  ".vscode/tasks.json": {
+    "before": "988e633485e549007683131ed9803ef43fd47297cf7375ea23e050dd7380717e",
+    "after": "1ff56040fb5f7af6393c38ecde5fdbcd7c4a8af517c05d1bb420584e0f4ea552",
+    "mode": 420
+  },
+  ".codex/environments/environment.toml": {
+    "before": "1b9fd27b29f3e41c4e9c3585c983b2f7ac3063b8bb16c28e783e2e2a3aaf5a3f",
+    "after": "de9c35fca266936bcd89a149a99d674f9ec7e37c6bd7d274cdedf5a9ff4a2a49",
+    "mode": 420
+  },
+  "AGENTS.md": {
+    "before": "65c7d95168640516e557798686ed21ea7649c822be07d47ab4431d556709c635",
+    "after": "be68ab28922073b109017caafbd9699f9b6ee70cedb23b5fc10c631fb8eadf95",
+    "mode": 420
+  }
+}

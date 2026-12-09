@@ -1,0 +1,26 @@
+{"event": "step_started", "step_id": "specify", "type": "command", "timestamp": "2026-10-19T06:32:54.333859+00:00"}
+{"event": "step_completed", "step_id": "specify", "status": "completed", "timestamp": "2026-10-19T06:47:09.778247+00:00"}
+{"event": "step_started", "step_id": "review-spec", "type": "gate", "timestamp": "2026-10-19T06:47:09.779374+00:00"}
+{"event": "step_completed", "step_id": "review-spec", "status": "paused", "timestamp": "2026-10-19T06:47:09.780480+00:00"}
+{"event": "workflow_finished", "status": "paused", "timestamp": "2026-10-19T06:47:09.781498+00:00"}
+{"event": "step_started", "step_id": "review-spec", "type": "gate", "timestamp": "2026-10-19T06:51:00.071963+00:00"}
+{"event": "step_completed", "step_id": "review-spec", "status": "completed", "timestamp": "2026-10-19T06:51:19.760841+00:00"}
+{"event": "step_started", "step_id": "plan", "type": "command", "timestamp": "2026-10-19T06:51:19.761721+00:00"}
+{"event": "step_completed", "step_id": "plan", "status": "completed", "timestamp": "2026-10-19T07:09:29.287760+00:00"}
+{"event": "step_started", "step_id": "review-plan", "type": "gate", "timestamp": "2026-10-19T07:09:29.291057+00:00"}
+{"event": "workflow_interrupted", "timestamp": "2026-10-19T07:09:44.468727+00:00"}
+{"event": "step_started", "step_id": "review-plan", "type": "gate", "timestamp": "2026-10-19T07:17:59.293863+00:00"}
+{"event": "step_completed", "step_id": "review-plan", "status": "completed", "timestamp": "2026-10-19T07:18:03.006790+00:00"}
+{"event": "step_started", "step_id": "tasks", "type": "command", "timestamp": "2026-10-19T07:18:03.009525+00:00"}
+{"event": "step_completed", "step_id": "tasks", "status": "completed", "timestamp": "2026-10-19T07:28:18.377824+00:00"}
+{"event": "step_started", "step_id": "implement", "type": "command", "timestamp": "2026-10-19T07:28:18.392566+00:00"}
+{"event": "step_completed", "step_id": "implement", "status": "failed", "timestamp": "2026-10-19T07:36:07.375369+00:00"}
+{"event": "step_failed", "step_id": "implement", "error": "Interrupted by user", "timestamp": "2026-10-19T07:36:07.375581+00:00"}
+{"event": "workflow_finished", "status": "failed", "timestamp": "2026-10-19T07:36:07.380979+00:00"}
+{"event": "step_started", "step_id": "implement", "type": "command", "timestamp": "2026-10-19T07:45:38.427340+00:00"}
+{"event": "step_completed", "step_id": "implement", "status": "failed", "timestamp": "2026-10-19T07:48:41.947395+00:00"}
+{"event": "step_failed", "step_id": "implement", "error": "Interrupted by user", "timestamp": "2026-10-19T07:48:41.947481+00:00"}
+{"event": "workflow_finished", "status": "failed", "timestamp": "2026-10-19T07:48:41.948800+00:00"}
+{"event": "step_started", "step_id": "implement", "type": "command", "timestamp": "2026-10-19T07:49:32.904830+00:00"}
+{"event": "step_completed", "step_id": "implement", "status": "completed", "timestamp": "2026-10-19T07:54:12.364705+00:00"}
+{"event": "workflow_finished", "status": "completed", "timestamp": "2026-10-19T07:54:12.366551+00:00"}

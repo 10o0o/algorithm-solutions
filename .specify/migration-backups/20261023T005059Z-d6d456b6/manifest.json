@@ -1,0 +1,197 @@
+{
+  ".specify/retired/.agents/skills/speckit-analyze/SKILL.md": {
+    "before": null,
+    "after": "0b3261b13cc33537f24b3e1f6d5320694c348302c385d0046dc6b958cf2db6cb",
+    "mode": 420
+  },
+  ".agents/skills/speckit-analyze/SKILL.md": {
+    "before": "0b3261b13cc33537f24b3e1f6d5320694c348302c385d0046dc6b958cf2db6cb",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.agents/skills/speckit-checklist/SKILL.md": {
+    "before": null,
+    "after": "7ac5cba31a27151a1a7b73f691bd478d42750ce2dd734701a07eb0e235ffbd94",
+    "mode": 420
+  },
+  ".agents/skills/speckit-checklist/SKILL.md": {
+    "before": "7ac5cba31a27151a1a7b73f691bd478d42750ce2dd734701a07eb0e235ffbd94",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.agents/skills/speckit-clarify/SKILL.md": {
+    "before": null,
+    "after": "f6acfbc82c96c0d91b2429fd0b51ce7df7f94b003d1b73acc54470d48bcc455e",
+    "mode": 420
+  },
+  ".agents/skills/speckit-clarify/SKILL.md": {
+    "before": "f6acfbc82c96c0d91b2429fd0b51ce7df7f94b003d1b73acc54470d48bcc455e",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.agents/skills/speckit-constitution/SKILL.md": {
+    "before": null,
+    "after": "b2a6a979ef7511812b60cde4adb6f1c4a8b1b57314ea2f1861ebc3f4796bf377",
+    "mode": 420
+  },
+  ".agents/skills/speckit-constitution/SKILL.md": {
+    "before": "b2a6a979ef7511812b60cde4adb6f1c4a8b1b57314ea2f1861ebc3f4796bf377",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.agents/skills/speckit-converge/SKILL.md": {
+    "before": null,
+    "after": "5859c9780ddc012f600e7d35a5691e032fe05861296f226b5665a0ec03135ccd",
+    "mode": 420
+  },
+  ".agents/skills/speckit-converge/SKILL.md": {
+    "before": "5859c9780ddc012f600e7d35a5691e032fe05861296f226b5665a0ec03135ccd",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.agents/skills/speckit-implement/SKILL.md": {
+    "before": null,
+    "after": "848a5c9eff7b99e348927cbde6c35378de9fea3fd317941f58fa0b0b79301eec",
+    "mode": 420
+  },
+  ".agents/skills/speckit-implement/SKILL.md": {
+    "before": "848a5c9eff7b99e348927cbde6c35378de9fea3fd317941f58fa0b0b79301eec",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.agents/skills/speckit-plan/SKILL.md": {
+    "before": null,
+    "after": "db2406adfa50103fc04ca8109ac934cd715086fba64365fb404630a88c62bda5",
+    "mode": 420
+  },
+  ".agents/skills/speckit-plan/SKILL.md": {
+    "before": "db2406adfa50103fc04ca8109ac934cd715086fba64365fb404630a88c62bda5",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.agents/skills/speckit-specify/SKILL.md": {
+    "before": null,
+    "after": "a505028de7f6489878696d6656c7d057f3a66119ebb8c0cc82d69fabb7b344ff",
+    "mode": 420
+  },
+  ".agents/skills/speckit-specify/SKILL.md": {
+    "before": "a505028de7f6489878696d6656c7d057f3a66119ebb8c0cc82d69fabb7b344ff",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.agents/skills/speckit-tasks/SKILL.md": {
+    "before": null,
+    "after": "1086d7885df1188d00e7d5eb4715e678b4340b893e8f24ae748d823b13599a56",
+    "mode": 420
+  },
+  ".agents/skills/speckit-tasks/SKILL.md": {
+    "before": "1086d7885df1188d00e7d5eb4715e678b4340b893e8f24ae748d823b13599a56",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.agents/skills/speckit-taskstoissues/SKILL.md": {
+    "before": null,
+    "after": "e149b5b337bfaf1d232af7304916bbe75f357c67c271f5e753f7a0179de240b1",
+    "mode": 420
+  },
+  ".agents/skills/speckit-taskstoissues/SKILL.md": {
+    "before": "e149b5b337bfaf1d232af7304916bbe75f357c67c271f5e753f7a0179de240b1",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/scripts/speckit-workflow.sh": {
+    "before": null,
+    "after": "b2e537a9aaa08bfe4cbdb523e055e8d7ef97daafa41b99eda400b3b7a01ad6f3",
+    "mode": 493
+  },
+  "scripts/speckit-workflow.sh": {
+    "before": "b2e537a9aaa08bfe4cbdb523e055e8d7ef97daafa41b99eda400b3b7a01ad6f3",
+    "after": null,
+    "mode": 493
+  },
+  ".specify/retired/.specify/scripts/bash/check-prerequisites.sh": {
+    "before": null,
+    "after": "47cddf0ee476a1a5201927260666364490b7c602a52fdd8466160802925f995b",
+    "mode": 493
+  },
+  ".specify/scripts/bash/check-prerequisites.sh": {
+    "before": "47cddf0ee476a1a5201927260666364490b7c602a52fdd8466160802925f995b",
+    "after": null,
+    "mode": 493
+  },
+  ".specify/retired/.specify/scripts/bash/common.sh": {
+    "before": null,
+    "after": "e3f72d571b8d27088a0aa6a96068eb6583175fbfa7a48bad465be62b9898f09c",
+    "mode": 493
+  },
+  ".specify/scripts/bash/common.sh": {
+    "before": "e3f72d571b8d27088a0aa6a96068eb6583175fbfa7a48bad465be62b9898f09c",
+    "after": null,
+    "mode": 493
+  },
+  ".specify/retired/.specify/scripts/bash/create-new-feature.sh": {
+    "before": null,
+    "after": "972f03ed8ca5ee17b7baad6d56d821d46269d77abc337496beafb0fe85a725f2",
+    "mode": 493
+  },
+  ".specify/scripts/bash/create-new-feature.sh": {
+    "before": "972f03ed8ca5ee17b7baad6d56d821d46269d77abc337496beafb0fe85a725f2",
+    "after": null,
+    "mode": 493
+  },
+  ".specify/retired/.specify/scripts/bash/resolve-template.sh": {
+    "before": null,
+    "after": "829e227096abc8bf0889889ec9f792f503ca5d395b7836a8a7eb739ee75214e7",
+    "mode": 493
+  },
+  ".specify/scripts/bash/resolve-template.sh": {
+    "before": "829e227096abc8bf0889889ec9f792f503ca5d395b7836a8a7eb739ee75214e7",
+    "after": null,
+    "mode": 493
+  },
+  ".specify/retired/.specify/scripts/bash/setup-plan.sh": {
+    "before": null,
+    "after": "d378ec66ba20d2da01c71dad8935062c1c27f0bba890be9a6d3dda52ea056a4e",
+    "mode": 493
+  },
+  ".specify/scripts/bash/setup-plan.sh": {
+    "before": "d378ec66ba20d2da01c71dad8935062c1c27f0bba890be9a6d3dda52ea056a4e",
+    "after": null,
+    "mode": 493
+  },
+  ".specify/retired/.specify/scripts/bash/setup-tasks.sh": {
+    "before": null,
+    "after": "0350b2def158c4dc333cd888fc5a3b10785b3d5c2cf936f93e910242ea9d507d",
+    "mode": 493
+  },
+  ".specify/scripts/bash/setup-tasks.sh": {
+    "before": "0350b2def158c4dc333cd888fc5a3b10785b3d5c2cf936f93e910242ea9d507d",
+    "after": null,
+    "mode": 493
+  },
+  ".specify/retired/.specify/workflows/speckit/workflow.yml": {
+    "before": null,
+    "after": "177761c5e7df28126beea043b5cb45aeaf7958090c022dc11ac71399422fcfbc",
+    "mode": 420
+  },
+  ".specify/workflows/speckit/workflow.yml": {
+    "before": "177761c5e7df28126beea043b5cb45aeaf7958090c022dc11ac71399422fcfbc",
+    "after": null,
+    "mode": 420
+  },
+  "AGENTS.md": {
+    "before": "47517d91b361cba53d7dc02f886cdb19593d979a3b992666ba26e522d59bfc76",
+    "after": "65c7d95168640516e557798686ed21ea7649c822be07d47ab4431d556709c635",
+    "mode": 420
+  },
+  ".vscode/tasks.json": {
+    "before": "a90a27a460350756fe5c182ddebd494d877e992f3fad57dd6a56272d99e356a9",
+    "after": "b77a8480b701e43411b7e99a29f14c1b7c293c28072a603aa05e635c10869f6c",
+    "mode": 420
+  },
+  ".codex/environments/environment.toml": {
+    "before": "44edb0b054d30f969ad25a379b4d04fafe376a9a52f9e75ae59906fe43dfd3de",
+    "after": "1b9fd27b29f3e41c4e9c3585c983b2f7ac3063b8bb16c28e783e2e2a3aaf5a3f",
+    "mode": 420
+  }
+}

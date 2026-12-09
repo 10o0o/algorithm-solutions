@@ -1,0 +1,97 @@
+{
+  ".specify/retired/.specify/templates/plan-template.md": {
+    "before": null,
+    "after": "a828ad6206526574ab3fc99be6d0154588cb1c9774c5919d71b81ab5b2dbffa0",
+    "mode": 420
+  },
+  ".specify/templates/plan-template.md": {
+    "before": "a828ad6206526574ab3fc99be6d0154588cb1c9774c5919d71b81ab5b2dbffa0",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.specify/templates/checklist-template.md": {
+    "before": null,
+    "after": "70bbc48e884fab372ffb09e83e78ff983e28b69caebf8cd9964a02b6836683ac",
+    "mode": 420
+  },
+  ".specify/templates/checklist-template.md": {
+    "before": "70bbc48e884fab372ffb09e83e78ff983e28b69caebf8cd9964a02b6836683ac",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.specify/templates/spec-template.md": {
+    "before": null,
+    "after": "3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e",
+    "mode": 420
+  },
+  ".specify/templates/spec-template.md": {
+    "before": "3945437fc35cd30a5b2bf7beea680337c3516826d3efa5a6b92c4a7eca1ba28e",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.specify/templates/tasks-template.md": {
+    "before": null,
+    "after": "b0f527d41e546af0c31903e04f9b20965b6b497b573792198f663a64ce128863",
+    "mode": 420
+  },
+  ".specify/templates/tasks-template.md": {
+    "before": "b0f527d41e546af0c31903e04f9b20965b6b497b573792198f663a64ce128863",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.specify/templates/constitution-template.md": {
+    "before": null,
+    "after": "ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3",
+    "mode": 420
+  },
+  ".specify/templates/constitution-template.md": {
+    "before": "ce7549540fa45543cca797a150201d868e64495fdff39dc38246fb17bd4024b3",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.specify/feature.json": {
+    "before": null,
+    "after": "5066e3e2aa35a8984883c7e2f9b3ca0f14dbb260524e8adcca1d2d16ae0fcf75",
+    "mode": 420
+  },
+  ".specify/feature.json": {
+    "before": "5066e3e2aa35a8984883c7e2f9b3ca0f14dbb260524e8adcca1d2d16ae0fcf75",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.specify/memory/.constitution-template.json": {
+    "before": null,
+    "after": "8fc4b39294bae0c10d59547ad7d415b6f0e890d656cbf7171dd567f4e9054711",
+    "mode": 420
+  },
+  ".specify/memory/.constitution-template.json": {
+    "before": "8fc4b39294bae0c10d59547ad7d415b6f0e890d656cbf7171dd567f4e9054711",
+    "after": null,
+    "mode": 420
+  },
+  ".vscode/tasks.json": {
+    "before": "1ff56040fb5f7af6393c38ecde5fdbcd7c4a8af517c05d1bb420584e0f4ea552",
+    "after": "f0ebce37e8e295abb6b73003a71ce48e893f5e341a55eaed6686d401f42d2538",
+    "mode": 420
+  },
+  ".specify/retired/.codex/environments/environment.toml": {
+    "before": null,
+    "after": "de9c35fca266936bcd89a149a99d674f9ec7e37c6bd7d274cdedf5a9ff4a2a49",
+    "mode": 420
+  },
+  ".codex/environments/environment.toml": {
+    "before": "de9c35fca266936bcd89a149a99d674f9ec7e37c6bd7d274cdedf5a9ff4a2a49",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/.gitignore": {
+    "before": "84bce9acdf94d09556cdcfe3d29c6eb830850b8baea60cdf6039959e48403d64",
+    "after": "c7b1b5cf4d7da4b99bdbd983359642d7b361dbffbbe288186ea3b9cf2788f90c",
+    "mode": 420
+  },
+  ".specify/README.md": {
+    "before": null,
+    "after": "2bc93e69cf10123140ad00fcb477ddf3481791e1f30457d5055d8c8c3683dda0",
+    "mode": 420
+  }
+}

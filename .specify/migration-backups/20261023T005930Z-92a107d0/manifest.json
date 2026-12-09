@@ -1,0 +1,52 @@
+{
+  ".specify/retired/.specify/integration.json": {
+    "before": null,
+    "after": "89b7cb87bd00cbebb79df67de3e915f5245300b5080420e5fd1c29148b910cb0",
+    "mode": 420
+  },
+  ".specify/integration.json": {
+    "before": "89b7cb87bd00cbebb79df67de3e915f5245300b5080420e5fd1c29148b910cb0",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.specify/init-options.json": {
+    "before": null,
+    "after": "23c6b50ceb09482475106a58b590f7a868ea1b7ca57be387c1c85b92a658830d",
+    "mode": 420
+  },
+  ".specify/init-options.json": {
+    "before": "23c6b50ceb09482475106a58b590f7a868ea1b7ca57be387c1c85b92a658830d",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.specify/integrations/codex.manifest.json": {
+    "before": null,
+    "after": "61d2f2fae56139de97a459cb2c225629ae58e49083ed182daad9f23d05fc4786",
+    "mode": 420
+  },
+  ".specify/integrations/codex.manifest.json": {
+    "before": "61d2f2fae56139de97a459cb2c225629ae58e49083ed182daad9f23d05fc4786",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.specify/integrations/speckit.manifest.json": {
+    "before": null,
+    "after": "3a0351663fd0db03677b9108a44d6a3c41e26e1db6fa1eab69b68e5d3cf61c0f",
+    "mode": 420
+  },
+  ".specify/integrations/speckit.manifest.json": {
+    "before": "3a0351663fd0db03677b9108a44d6a3c41e26e1db6fa1eab69b68e5d3cf61c0f",
+    "after": null,
+    "mode": 420
+  },
+  ".specify/retired/.specify/workflows/workflow-registry.json": {
+    "before": null,
+    "after": "00d450b793c3cc48c67a112171bf27baeaf16d5eb517fd80e62bd186f9a8dcae",
+    "mode": 384
+  },
+  ".specify/workflows/workflow-registry.json": {
+    "before": "00d450b793c3cc48c67a112171bf27baeaf16d5eb517fd80e62bd186f9a8dcae",
+    "after": null,
+    "mode": 384
+  }
+}
