@@ -37,7 +37,7 @@ DFS는 재귀 호출 스택이나 명시적 stack을 사용한다. 현재 정점
 
 ## 불변식과 정확성
 
-현재 저장된 [101 풀이 코드](../../leetcode/easy/101.symmetric-tree.py)의 is_mirror(left, right)는 두 입력 서브트리가 서로 거울 대칭인지 판정한다.
+현재 저장된 [101 풀이 코드](../../archive/leetcode/easy/101.symmetric-tree.py)의 is_mirror(left, right)는 두 입력 서브트리가 서로 거울 대칭인지 판정한다.
 
 - 두 노드가 모두 None이면 대응할 구조가 없으므로 대칭이다.
 - 한쪽만 None이면 구조가 다르므로 대칭이 아니다.
@@ -105,8 +105,8 @@ if __name__ == "__main__":
 ## 관련 노트와 코드
 
 - [너비 우선 탐색 (BFS)](bfs.md) — 레벨 순서와 무가중치 최단 거리.
-- [101 풀이 코드](../../leetcode/easy/101.symmetric-tree.py) — 두 서브트리를 교차 비교하는 실제 재귀 DFS.
-- [1302 문제 노트](../../leetcode/medium/1302.deepest-leaves-sum.md) · [풀이 코드](../../leetcode/medium/1302.deepest-leaves-sum.py) — 같은 트리를 레벨 BFS로 집계하는 비교 대상.
+- [101 풀이 코드](../../archive/leetcode/easy/101.symmetric-tree.py) — 두 서브트리를 교차 비교하는 실제 재귀 DFS.
+- [1302 문제 노트](../../archive/leetcode/medium/1302.deepest-leaves-sum.md) · [풀이 코드](../../archive/leetcode/medium/1302.deepest-leaves-sum.py) — 같은 트리를 레벨 BFS로 집계하는 비교 대상.
 
 ## 출처
 

@@ -29,5 +29,7 @@ jobs:
           cache-dependency-glob: uv.lock
       - run: uv sync --frozen
       - run: uv run --frozen python -m unittest discover -s tests -v
+      - run: uv run --frozen python scripts/tracker.py validate
       - run: uv run --frozen python scripts/validate_notes.py
+      - run: g++ -std=c++20 -O2 -Wall -Wextra -fsyntax-only templates/cpp20.cpp
       - run: uv lock --check

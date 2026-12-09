@@ -22,5 +22,7 @@ __pycache__/
 # OS/editor noise
 .DS_Store
 
-# Local Spec Kit workflow state and output
-/.specify/workflows/runs/
+# C++ build outputs
+*.out
+*.exe
+*.dSYM/

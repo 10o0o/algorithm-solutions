@@ -21,14 +21,24 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BODY = 2 * 1024 * 1024
 REQUEST_TIMEOUT = 5
-PLATFORMS = ("atcoder", "baekjoon", "codeforces", "cses")
+PLATFORMS = ("atcoder", "baekjoon", "codeforces", "cses", "yosupo")
+LANG_TEMPLATES = {"py": "python.py", "cpp": "cpp20.cpp"}
 
 
 class ImportError(ValueError):
     """Invalid data or a conflict that must preserve existing files."""
 
 
-def route(url: str, name: str) -> tuple[str, str, str]:
+def resolve_lang(lang: str | None = None) -> str:
+    raw = os.environ.get("COMPANION_LANG", "") if lang is None else lang
+    resolved = raw.strip().lower() or "py"
+    if resolved not in LANG_TEMPLATES:
+        raise ImportError("Unsupported language; expected 'py' or 'cpp'")
+    return resolved
+
+
+def route(url: str, name: str, lang: str = "py") -> tuple[str, str, str]:
+    ext = "." + resolve_lang(lang)
     try:
         parsed = urlsplit(url)
         host = (parsed.hostname or "").removeprefix("www.")
@@ -42,30 +52,39 @@ def route(url: str, name: str) -> tuple[str, str, str]:
         if match:
             task = match[2]
             stem = task.replace("_", "")
-            return "atcoder", stem + ".py", f"https://atcoder.jp{path}"
+            return "atcoder", stem + ext, f"https://atcoder.jp{path}"
     elif host == "acmicpc.net":
         match = re.fullmatch(r"/problem/([1-9][0-9]*)", path)
         if match:
             number = match[1]
-            return "baekjoon", number + ".py", f"https://acmicpc.net/problem/{number}"
+            return "baekjoon", number + ext, f"https://acmicpc.net/problem/{number}"
     elif host == "codeforces.com":
         match = re.fullmatch(r"/(contest|gym)/(\d+)/problem/([A-Za-z0-9]+)", path)
         if match:
             kind, number, index = match.groups()
-            return "codeforces", number + index + ".py", f"https://codeforces.com/{kind}/{number}/problem/{index}"
+            return "codeforces", number + index + ext, f"https://codeforces.com/{kind}/{number}/problem/{index}"
         match = re.fullmatch(r"/problemset/(problem|gymProblem)/(\d+)/([A-Za-z0-9]+)", path)
         if match:
             kind, number, index = match.groups()
             kind = "gym" if kind == "gymProblem" else "contest"
-            return "codeforces", number + index + ".py", f"https://codeforces.com/{kind}/{number}/problem/{index}"
+            return "codeforces", number + index + ext, f"https://codeforces.com/{kind}/{number}/problem/{index}"
     elif host == "cses.fi":
         match = re.fullmatch(r"/problemset/task/(\d+)", path)
         if match:
             stem = "_".join(re.findall(r"[A-Za-z0-9]+", name))
             if not stem or len(stem) > 160:
                 raise ImportError("CSES problem name must produce a filename of 1–160 ASCII characters")
-            return "cses", stem + ".py", f"https://cses.fi/problemset/task/{match[1]}/"
-    raise ImportError("Unsupported problem URL; only AtCoder, Baekjoon, Codeforces and CSES problem pages are accepted")
+            return "cses", stem + ext, f"https://cses.fi/problemset/task/{match[1]}/"
+    elif host == "judge.yosupo.jp":
+        match = re.fullmatch(r"/problem/([A-Za-z0-9][A-Za-z0-9_-]*)", path)
+        if match:
+            slug = match[1]
+            if len(slug) > 160:
+                raise ImportError("Library Checker problem slug must be 1–160 ASCII characters")
+            return "yosupo", slug + ext, f"https://judge.yosupo.jp/problem/{slug}"
+    raise ImportError(
+        "Unsupported problem URL; only AtCoder, Baekjoon, Codeforces, CSES, and Library Checker problem pages are accepted"
+    )
 
 
 def validate_payload(value: object) -> dict:
@@ -145,22 +164,24 @@ def source_identity(root: Path, source: Path) -> str | None:
         with source.open(encoding="utf-8") as stream:
             for _ in range(8):
                 line = stream.readline(4096).strip()
-                if re.fullmatch(r"#\s+https://\S+", line):
+                if re.fullmatch(r"(?:#|//)\s+https://\S+", line):
                     try:
-                        return route(line.lstrip("# "), source.stem)[2]
+                        candidate_url = re.sub(r"^(?:#|//)\s+", "", line)
+                        return route(candidate_url, source.stem)[2]
                     except ImportError:
                         pass
     return None
 
 
-def destination(root: Path, problem: dict) -> Path:
-    platform, filename, key = route(problem["url"], problem["name"])
+def destination(root: Path, problem: dict, lang: str = "py") -> Path:
+    resolved_lang = resolve_lang(lang)
+    platform, filename, key = route(problem["url"], problem["name"], lang=resolved_lang)
     directory = checked(root, root / platform)
     if not directory.is_dir():
         raise ImportError(f"Platform folder is missing: {directory}")
     # Retain an existing source with this URL even if its title/filename changed.
     matches = []
-    for source in directory.glob("*.py"):
+    for source in directory.glob(f"*.{resolved_lang}"):
         if source_identity(root, source) == key:
             matches.append(source)
     if len(matches) > 1:
@@ -206,22 +227,28 @@ def repository_lock(root: Path):
         # Keep the lock inode: unlinking it would allow two different locks.
 
 
-def store(root: Path, problem: dict, source_bytes: bytes | None = None) -> tuple[Path, str]:
+def store(root: Path, problem: dict, source_bytes: bytes | None = None, lang: str = "py") -> tuple[Path, str]:
     with repository_lock(root):
-        return store_locked(root, problem, source_bytes)
+        return store_locked(root, problem, source_bytes, lang=lang)
 
 
-def store_locked(root: Path, problem: dict, source_bytes: bytes | None = None) -> tuple[Path, str]:
+def store_locked(root: Path, problem: dict, source_bytes: bytes | None = None, lang: str = "py") -> tuple[Path, str]:
+    resolved_lang = resolve_lang(lang)
     recovering = source_bytes is not None
-    target = destination(root, problem)
+    target = destination(root, problem, lang=resolved_lang)
     meta = checked(root, metadata_path(target))
     existing = read_metadata(root, target)
     if target.exists() and source_bytes is not None and target.read_bytes() != source_bytes:
         raise ImportError(f"Recovery target contains different code; neither file changed: {target}")
     if source_bytes is None:
-        template = checked(root, root / "templates" / "python.py").read_text(encoding="utf-8")
-        source_bytes = ("# -*- coding: utf-8 -*-\n" + template.replace("$name$", problem["name"]).replace("$url$", problem["url"])
-                        .replace("$CURSOR_PLACEHOLDER", "")).encode("utf-8")
+        template = checked(root, root / "templates" / LANG_TEMPLATES[resolved_lang]).read_text(encoding="utf-8")
+        rendered = (
+            template.replace("$name$", problem["name"])
+            .replace("$url$", problem["url"])
+            .replace("$CURSOR_PLACEHOLDER", "")
+        )
+        prefix = "# -*- coding: utf-8 -*-\n" if resolved_lang == "py" else ""
+        source_bytes = (prefix + rendered).encode("utf-8")
     if existing is not None and recovering:
         def cases(value: dict) -> Counter:
             return Counter((case["input"], case["output"]) for case in value["tests"])
@@ -243,8 +270,8 @@ def store_locked(root: Path, problem: dict, source_bytes: bytes | None = None) -
 
 def recover(root: Path, source: Path) -> tuple[Path, str]:
     source = checked(root, source if source.is_absolute() else root / source)
-    if source.suffix != ".py" or source.relative_to(root).parts[0] not in PLATFORMS:
-        raise ImportError("Recovery input must be a platform Python file inside this repository")
+    if source.suffix not in (".py", ".cpp") or source.relative_to(root).parts[0] not in PLATFORMS:
+        raise ImportError("Recovery input must be a platform Python or C++ file inside this repository")
     metadata = read_metadata(root, source)
     if metadata is None:
         raise ImportError("Recovery needs the original source-adjacent .cph metadata; no files changed")
@@ -253,7 +280,7 @@ def recover(root: Path, source: Path) -> tuple[Path, str]:
     if "customCheckerPath" in metadata:
         raise ImportError("Custom checker recovery needs manual review; no files changed")
     clean["tests"] = metadata["tests"]
-    return store(root, clean, source.read_bytes())
+    return store(root, clean, source.read_bytes(), lang=source.suffix.lstrip("."))
 
 
 def open_editor(path: Path) -> None:
@@ -268,7 +295,9 @@ def open_editor(path: Path) -> None:
         print(f"Saved successfully; open manually in VS Code: {path}", flush=True)
 
 
-def handler_for(root: Path, open_files: bool = False):
+def handler_for(root: Path, open_files: bool = False, lang: str = "py"):
+    resolved_lang = resolve_lang(lang)
+
     class Handler(BaseHTTPRequestHandler):
         def setup(self):
             super().setup()
@@ -312,7 +341,7 @@ def handler_for(root: Path, open_files: bool = False):
                 data = self.rfile.read(length)
                 if len(data) != length:
                     raise ImportError("Incomplete request")
-                target, action = store(root, validate_payload(json.loads(data)))
+                target, action = store(root, validate_payload(json.loads(data)), lang=resolved_lang)
                 print(f"{action}: {target.relative_to(root)}", flush=True)
                 self.reply(200, f"{action}: {target.relative_to(root)}")
                 if open_files:
@@ -326,6 +355,7 @@ def handler_for(root: Path, open_files: bool = False):
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=27121)
+    parser.add_argument("--lang", choices=("py", "cpp"), default=None, help="target language template/extension (default: COMPANION_LANG or py)")
     parser.add_argument("--open", action="store_true", help="open saved files with code --reuse-window")
     parser.add_argument("--recover", type=Path, help="copy a misfiled solution and CPH tests to the correct platform; retain originals")
     args = parser.parse_args()
@@ -334,10 +364,11 @@ def main() -> int:
             target, action = recover(ROOT, args.recover)
             print(f"{action}: {target}; original source and metadata retained")
             return 0
+        lang = resolve_lang(args.lang)
         if not 1 <= args.port <= 65535:
             raise ImportError("Port must be 1–65535")
-        with HTTPServer(("127.0.0.1", args.port), handler_for(ROOT, args.open)) as server:
-            print(f"Companion router ready on 127.0.0.1:{args.port} | {ROOT}", flush=True)
+        with HTTPServer(("127.0.0.1", args.port), handler_for(ROOT, args.open, lang=lang)) as server:
+            print(f"Companion router ready on 127.0.0.1:{args.port} ({lang}) | {ROOT}", flush=True)
             print("CPH companion server must stay disabled; Ctrl+C stops this listener.", flush=True)
             server.serve_forever()
     except KeyboardInterrupt:

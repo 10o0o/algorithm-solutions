@@ -17,9 +17,11 @@ from markdown_it import MarkdownIt
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
-PLATFORM_DIRECTORIES = {"atcoder", "baekjoon", "codeforces", "cses", "leetcode"}
+PLATFORM_DIRECTORIES = {"atcoder", "baekjoon", "codeforces", "cses", "yosupo"}
 DEFAULT_DIRECTORIES = ("knowledge", "contests", *sorted(PLATFORM_DIRECTORIES))
+EXCLUDED_DIRECTORIES = {"archive"}
 EXCLUDED_DEFAULT_NAMES = {"README.md", "template.md"}
+ALLOWED_SOLUTION_SUFFIXES = {".py", ".cpp"}
 PROHIBITED_COMPONENTS = {".local", ".venv", ".venv-pypy", ".cph", "private", ".git"}
 PROHIBITED_ROOT_FILES = {"main.py", "ex.in"}
 REQUIRED_CONCEPT_SECTIONS = ("핵심 요약", "개념 정리")
@@ -187,7 +189,9 @@ def validate_metadata(
         solution = metadata["solution"]
         line = lines.get("solution", 1)
         if not isinstance(solution, str) or not solution.strip():
-            errors.append(format_error(path, line, "solution must be a relative path to a .py file"))
+            errors.append(
+                format_error(path, line, "solution must be a relative path to a .py or .cpp file")
+            )
         else:
             raw = unquote(solution)
             parsed = safe_urlparse(raw)
@@ -197,12 +201,18 @@ def validate_metadata(
                 or parsed.netloc
                 or Path(parsed.path).is_absolute()
             ):
-                errors.append(format_error(path, line, "solution must be a relative path to a .py file"))
+                errors.append(
+                    format_error(
+                        path, line, "solution must be a relative path to a .py or .cpp file"
+                    )
+                )
             else:
                 target_path = lexical_absolute(path.parent / parsed.path)
                 target = target_path.resolve(strict=False)
-                if target_path.suffix.lower() != ".py":
-                    errors.append(format_error(path, line, "solution must point to a .py file"))
+                if target_path.suffix.lower() not in ALLOWED_SOLUTION_SUFFIXES:
+                    errors.append(
+                        format_error(path, line, "solution must point to a .py or .cpp file")
+                    )
                 elif not is_within(target_path, root.resolve()) or not is_within(
                     target, root.resolve()
                 ):
@@ -274,7 +284,7 @@ def heading_data(tokens: list[Any], level: str) -> list[tuple[int, str]]:
     return headings
 
 
-def validate_concept_headings(
+def validate_title_heading(
     path: Path, metadata: dict[str, Any], tokens: list[Any], body_start_line: int
 ) -> list[str]:
     errors: list[str] = []
@@ -286,7 +296,13 @@ def validate_concept_headings(
         errors.append(
             format_error(path, body_start_line + h1s[0][0] - 1, "top-level heading must match frontmatter title")
         )
+    return errors
 
+
+def validate_concept_headings(
+    path: Path, metadata: dict[str, Any], tokens: list[Any], body_start_line: int
+) -> list[str]:
+    errors = validate_title_heading(path, metadata, tokens, body_start_line)
     h2_names = {name for _, name in heading_data(tokens, "h2")}
     for section in REQUIRED_CONCEPT_SECTIONS:
         if section not in h2_names:
@@ -409,6 +425,8 @@ def validate_file(path: Path, root: Path) -> list[str]:
     body_start_line = closing_line + 1
     if kind == "concept":
         errors.extend(validate_concept_headings(path, metadata, tokens, body_start_line))
+    elif kind in {"problem", "contest"}:
+        errors.extend(validate_title_heading(path, metadata, tokens, body_start_line))
     if kind != "record":
         errors.extend(validate_raw_html(path, tokens, body_start_line))
     errors.extend(
@@ -428,7 +446,10 @@ def default_paths(root: Path) -> tuple[list[Path], list[str]]:
                 if path.name in EXCLUDED_DEFAULT_NAMES:
                     continue
                 relative_parts = path.absolute().relative_to(resolved_root).parts
-                if any(part in PROHIBITED_COMPONENTS for part in relative_parts):
+                if any(
+                    part in PROHIBITED_COMPONENTS or part in EXCLUDED_DIRECTORIES
+                    for part in relative_parts
+                ):
                     continue
                 if not is_within(path.resolve(strict=False), resolved_root):
                     errors.append(
@@ -488,6 +509,9 @@ def explicit_paths(arguments: list[Path], root: Path) -> tuple[list[Path], list[
             add_file(lexical_argument)
         elif lexical_argument.is_dir():
             for path in lexical_argument.rglob("*.md"):
+                relative_parts = lexical_absolute(path).relative_to(resolved_root).parts
+                if any(part in EXCLUDED_DIRECTORIES for part in relative_parts):
+                    continue
                 add_file(path)
         else:
             errors.append(format_error(argument, 1, "path does not exist"))
