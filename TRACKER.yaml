@@ -3,41 +3,51 @@ handles:
   codeforces: 10o0o
   baekjoon: 10o0o
   leetcode: 10o0o
-
 preferences:
   primary_lang: py
   optional_langs:
-    - cpp
+  - cpp
   weekly_hours: 10-15
   coaching_mode: balanced_sparring
-
 ratings:
   atcoder:
     rating: 1090
     rank: Green
     contest: abc482
-    updated: "2026-10-31"
+    updated: '2026-10-31'
   codeforces:
     rating: null
     rank: Unrated
     contest: null
     updated: null
-
-last_synced: null
+last_synced: '2026-12-10T00:12:24Z'
 phase: 1
-resolve_queue: []
-mistakes: []
-
+resolve_queue:
+- problem: abc261_e
+  stage: d3
+  due_date: '2026-12-13'
+  code: MOD
+  added_date: '2026-12-10'
+  last_updated: '2026-12-10'
+  attempts: 0
+  topic: bitmask
+  note: 누적 비트 연산 합성은 f0(0)/f1(1) 두 상태 전이로 O(N) 모델링
+mistakes:
+- problem: abc261_e
+  code: MOD
+  date: '2026-12-10'
+  topic: bitmask
+  note: 누적 비트 연산 합성은 f0(0)/f1(1) 두 상태 전이로 O(N) 모델링
 contests:
-  - id: abc482
-    platform: atcoder
-    date: "2026-10-31"
-    performance: 1254
-    rating_after: 1090
-    solved:
-      - A
-      - B
-      - C
-      - D
-    total_problems: 7
-    note: contests/abc482.md
+- id: abc482
+  platform: atcoder
+  date: '2026-10-31'
+  performance: 1254
+  rating_after: 1090
+  solved:
+  - A
+  - B
+  - C
+  - D
+  total_problems: 7
+  note: contests/abc482.md
